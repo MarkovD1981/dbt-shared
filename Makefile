@@ -21,16 +21,16 @@ install:
 	.venv/bin/pip install -r requirements-dev.txt
 
 deps:
-	cd dbt && $(DBT) deps --profiles-dir .
+	$(DBT) deps --profiles-dir .
 
 run:
-	cd dbt && $(DBT) run --profiles-dir . --target $(TARGET)
+	$(DBT) run --profiles-dir . --target $(TARGET)
 
 test:
-	cd dbt && $(DBT) test --profiles-dir . --target $(TARGET)
+	$(DBT) test --profiles-dir . --target $(TARGET)
 
 build:
-	cd dbt && $(DBT) build --profiles-dir . --target $(TARGET)
+	$(DBT) build --profiles-dir . --target $(TARGET)
 
 sqlfluff:
 	sqlfluff lint dbt/models
