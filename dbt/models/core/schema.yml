@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Клиенты (общее измерение)"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: dim_products
+    description: "Товары с категориями и единицами измерения (общее измерение)"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_dates
+    description: "Календарь (общее измерение)"
+    columns:
+      - name: date_id
+        tests: [unique, not_null]

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Очищенные клиенты"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: customer_type
+        tests:
+          - accepted_values:
+              values: ['b2b', 'retail']
+
+  - name: stg_products
+    description: "Очищенные товары"
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: unit_id
+        tests: [not_null]
+
+  - name: stg_categories
+    description: "Очищенные категории"
+    columns:
+      - name: category_id
+        tests: [unique, not_null]
+
+  - name: stg_units
+    description: "Очищенные единицы измерения"
+    columns:
+      - name: unit_id
+        tests: [unique, not_null]

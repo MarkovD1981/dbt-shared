@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: raw_shared
+    description: "Сырые данные для общих измерений"
+    database: "{{ env_var('DWH_DB', 'dwh') }}"
+    schema: raw
+    tables:
+      - name: customers
+        description: "Клиенты"
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: products
+        description: "Товары (стройматериалы)"
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+          - name: unit_id
+            tests: [not_null]
+      - name: categories
+        description: "Категории товаров"
+      - name: units
+        description: "Единицы измерения"
